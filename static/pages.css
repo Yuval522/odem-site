@@ -342,3 +342,15 @@ footer .footer-contact a:hover { color: var(--accent-color); }
     .post-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 .post-card img, .post-hero img { object-position: center 40%; }
+
+/* ---------- Long-form text on service pages ---------- */
+.guide { background: #fff; padding: 70px 0 30px; }
+.guide-inner { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+.guide h2 { font-size: 1.7rem; font-weight: 300; line-height: 1.4; color: var(--text-color) !important; text-align: right; letter-spacing: 0; text-transform: none; margin: 2.75rem 0 1rem; }
+.guide h2:first-child { margin-top: 0; }
+.guide p, .guide li { font-size: 1.05rem; line-height: 1.95; color: #3a3a3a; font-weight: 300; text-align: right; }
+.guide p { margin-bottom: 1rem; }
+.guide ul { padding-right: 1.25rem; margin-bottom: 1.5rem; }
+.guide li { margin-bottom: 0.5rem; }
+.guide a { color: #8e6d42; }
+@media (max-width: 768px) { .guide { padding: 45px 0 10px; } .guide h2 { font-size: 1.4rem; } }
