@@ -117,7 +117,7 @@ function header(path) {
   return `
     <header class="navbar">
         <div class="logo">
-            <a href="/" class="brand-mark" aria-label="מטבחי אודם – דף הבית"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
+            <a href="/" class="brand-mark" aria-label="מטבחי אודם – דף הבית"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span><span class="bm-he">מטבחי אודם</span></a>
         </div>
         <button class="menu-toggle" id="menu-toggle" aria-label="תפריט" aria-expanded="false">
             <span></span>
@@ -137,7 +137,7 @@ function footer() {
     <footer>
         <div class="container">
             <div class="logo" style="margin-bottom: 2rem; display: flex; justify-content: center;">
-                <a href="/" class="brand-mark brand-mark-lg" aria-label="מטבחי אודם"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
+                <a href="/" class="brand-mark brand-mark-lg" aria-label="מטבחי אודם"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span><span class="bm-he">מטבחי אודם</span></a>
             </div>
             <ul class="footer-nav">
                 ${NAV.slice(1).map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("\n                ")}

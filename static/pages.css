@@ -211,6 +211,10 @@ footer .brand-mark .bm-sub { color: #8a7a63; }
 .brand-mark-lg .bm-word { font-size: 2.4rem; }
 .brand-mark-lg .bm-sub { font-size: 0.62rem; }
 @media (max-width: 768px) { .brand-mark .bm-word { font-size: 1.6rem; } .brand-mark .bm-sub { font-size: 0.45rem; } }
+.brand-mark .bm-he { direction: rtl; font-family: 'Heebo', sans-serif; font-weight: 400; font-size: 0.66rem; letter-spacing: 0.12em; margin-top: 0.4rem; color: #f1e7d8; }
+.navbar.scrolled .brand-mark .bm-he, footer .brand-mark .bm-he { color: #8a7a63; }
+.brand-mark-lg .bm-he { font-size: 0.78rem; }
+@media (max-width: 768px) { .brand-mark .bm-he { font-size: 0.58rem; margin-top: 0.3rem; } }
 
 /* ---------- Contact (new) ---------- */
 .cx { background: #fff; }
