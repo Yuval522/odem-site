@@ -10,8 +10,8 @@ mkdirSync(OUT, { recursive: true });
 cpSync("static", OUT, { recursive: true });
 
 // ---------- brand ----------
-const WA = "https://wa.me/972507400143?text=" + encodeURIComponent("היי, הגעתי מהאתר של odem Kitchens");
-const LEGAL = 'odem Kitchens (מטבחי אודם) הוא מותג של א. סטיילטקס בע"מ (I. Stiltex Ltd), ח.פ. 516475670';
+const WA = "https://wa.me/972507400143?text=" + encodeURIComponent("היי, הגעתי מהאתר של מטבחי אודם");
+const LEGAL = 'מטבחי אודם (odem Kitchens) הוא מותג של א. סטיילטקס בע"מ (I. Stiltex Ltd), ח.פ. 516475670';
 const WAZE = "https://waze.com/ul?q=" + encodeURIComponent("מושב גבעולים");
 
 // English tabs, in reading order (left to right)
@@ -32,8 +32,8 @@ const BUSINESS_ID = `${SITE}/#business`;
 const BUSINESS = {
   "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
   "@id": BUSINESS_ID,
-  name: "odem Kitchens",
-  alternateName: ["מטבחי אודם", "odem design", "אודם דיזיין"],
+  name: "מטבחי אודם",
+  alternateName: ["odem Kitchens", "odem design", "אודם דיזיין"],
   legalName: 'א. סטיילטקס בע"מ',
   description:
     "מפעל נגרות במושב גבעולים שבנגב, ליד נתיבות. מתכננים, מייצרים ומתקינים מטבחים בהתאמה אישית, ארונות קיר, חדרי ארונות, ויטרינות, קירות יין ונגרות למוסדות, בכל הארץ.",
@@ -84,9 +84,9 @@ function head({ title, description, path, image = "assets/1111.jpeg", schema = "
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:image" content="${SITE}/${image}">
-    <meta property="og:site_name" content="odem Kitchens">
+    <meta property="og:site_name" content="מטבחי אודם">
     <meta name="twitter:card" content="summary_large_image">
-    ${ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "odem Kitchens", alternateName: "מטבחי אודם", inLanguage: "he-IL", publisher: { "@id": BUSINESS_ID } })}
+    ${ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "מטבחי אודם", alternateName: "odem Kitchens", inLanguage: "he-IL", publisher: { "@id": BUSINESS_ID } })}
     ${ld(BUSINESS)}
     ${schema}
     <meta name="theme-color" content="#f4efe7">
@@ -117,7 +117,7 @@ function header(path) {
   return `
     <header class="navbar">
         <div class="logo">
-            <a href="/" class="brand-mark" aria-label="odem design – דף הבית"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
+            <a href="/" class="brand-mark" aria-label="מטבחי אודם – דף הבית"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
         </div>
         <button class="menu-toggle" id="menu-toggle" aria-label="תפריט" aria-expanded="false">
             <span></span>
@@ -137,7 +137,7 @@ function footer() {
     <footer>
         <div class="container">
             <div class="logo" style="margin-bottom: 2rem; display: flex; justify-content: center;">
-                <a href="/" class="brand-mark brand-mark-lg" aria-label="odem design"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
+                <a href="/" class="brand-mark brand-mark-lg" aria-label="מטבחי אודם"><span class="bm-word">odem</span><span class="bm-line"></span><span class="bm-sub">DESIGN</span></a>
             </div>
             <ul class="footer-nav">
                 ${NAV.slice(1).map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("\n                ")}
@@ -149,7 +149,7 @@ function footer() {
                 <li><a href="/accessibility/">הצהרת נגישות</a></li>
                 <li><button type="button" class="link-btn" data-open-cookies>הגדרות עוגיות</button></li>
             </ul>
-            <p>&copy; 2026 odem Kitchens · מטבחי אודם. מיוצר בישראל 🇮🇱</p>
+            <p>&copy; 2026 מטבחי אודם · odem Kitchens. מיוצר בישראל 🇮🇱</p>
             <p class="legal">${LEGAL}</p>
         </div>
     </footer>
@@ -317,7 +317,7 @@ const contactForm = () => `
                     <h2>או השאירו פרטים</h2>
                     <p class="cx-form-note">הפרטים יישלחו אלינו בוואטסאפ, ונחזור אליכם בהקדם.</p>
                     <input type="hidden" name="form-name" value="consultation">
-                    <input type="hidden" name="subject" value="פנייה חדשה מהאתר של odem Kitchens">
+                    <input type="hidden" name="subject" value="פנייה חדשה מהאתר של מטבחי אודם">
                     <p class="hp-field" aria-hidden="true"><label>לא למילוי: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                     <div class="form-row">
                         <label class="form-field"><span>שם מלא *</span><input name="name" required autocomplete="name" dir="rtl"></label>
@@ -338,7 +338,7 @@ const contactForm = () => `
                     </div>
                     <label class="form-field"><span>ספרו לנו קצת על הפרויקט</span><textarea name="message" rows="4" dir="rtl" placeholder="למשל: מטבח בדירה חדשה, קיר של 3.5 מטר, כניסה בעוד חצי שנה"></textarea></label>
                     <label class="form-consent"><input type="checkbox" name="consent" value="כן" required><span>קראתי את <a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מאשר/ת שתחזרו אליי בטלפון או בוואטסאפ *</span></label>
-                    <p class="form-notice">הפרטים נמסרים לא. סטיילטקס בע"מ (odem Kitchens), ומשמשים רק כדי לחזור אליכם, לתאם פגישה ולהכין הצעת מחיר. אין חובה חוקית למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אפשר לבקש לעיין במידע, לתקן אותו או למחוק אותו בטלפון <span dir="ltr">050-7400143</span>.</p>
+                    <p class="form-notice">הפרטים נמסרים לא. סטיילטקס בע"מ (מטבחי אודם), ומשמשים רק כדי לחזור אליכם, לתאם פגישה ולהכין הצעת מחיר. אין חובה חוקית למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. אפשר לבקש לעיין במידע, לתקן אותו או למחוק אותו בטלפון <span dir="ltr">050-7400143</span>.</p>
                     <p class="form-error" role="alert" hidden>ההודעה לא נשלחה. נסו שוב, או כתבו לנו בוואטסאפ.</p>
                     <button type="submit" class="cx-submit">שליחה בוואטסאפ</button>
                 </form>`;
@@ -412,8 +412,8 @@ const institutional = [
 // ======================= HOME (original landing page, renamed, text trimmed) =======================
 page({
   path: "/",
-  title: "odem Kitchens",
-  description: "odem Kitchens (מטבחי אודם): מטבחים בהתאמה אישית, ארונות קיר, חדרי ארונות ונגרות. מתכננים, מייצרים במפעל CNC במושב גבעולים שבנגב ומתקינים בכל הארץ.",
+  title: "מטבחי אודם | מטבחים וארונות בהתאמה אישית, מפעל נגרות בנגב",
+  description: "מטבחי אודם: מטבחים בהתאמה אישית, ארונות קיר, חדרי ארונות ונגרות. מתכננים, מייצרים במפעל במושב גבעולים שבנגב, ליד נתיבות, ומתקינים בכל הארץ.",
   schema: faqLd(FAQ),
   body: `
     <section id="hero" class="hero">
@@ -431,9 +431,9 @@ page({
                     <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
             </div>
-            <div class="brand-subtitle">ODEM KITCHENS</div>
+            <div class="brand-subtitle"><span style="letter-spacing:.04em;font-size:1.15em">מטבחי אודם</span> · ODEM KITCHENS</div>
             <h1 class="brand-title">מטבחים וארונות בהתאמה אישית</h1>
-            <p class="brand-description">אנחנו מתכננים, מייצרים ומתקינים מטבחים, ארונות ונגרות לפי מידה. הכול נעשה במפעל שלנו במושב גבעולים שבנגב, ומותקן אצלכם בכל הארץ.</p>
+            <p class="brand-description">במטבחי אודם אנחנו מתכננים, מייצרים ומתקינים מטבחים, ארונות ונגרות לפי מידה. הכול נעשה במפעל שלנו במושב גבעולים שבנגב, ומותקן אצלכם בכל הארץ.</p>
             <div class="discover-wrapper">
                 <a href="/contact/" class="discover-link">לתיאום פגישה</a>
             </div>
@@ -558,7 +558,7 @@ function contactBlock() {
 // ======================= KITCHENS =======================
 page({
   path: "/kitchens/",
-  title: "Kitchens | odem Kitchens",
+  title: "מטבחים בהתאמה אישית | מטבחי אודם",
   description: "מטבחים בהתאמה אישית: מדידה, תכנון, ייצור במפעל CNC במושב גבעולים והתקנה בכל הארץ. עץ אלון ואגוז, פורמייקה, צבע בתנור ופרזול Blum.",
   image: S + "hero-kitchens.jpg",
   schema: serviceLd("מטבחים בהתאמה אישית", "/kitchens/", "תכנון, ייצור והתקנה של מטבחים לפי מידה, במפעל CNC במושב גבעולים."),
@@ -578,7 +578,7 @@ ${ctaStrip("מתכננים מטבח? נתחיל במדידה")}`,
 // ======================= WARDROBES =======================
 page({
   path: "/wardrobes/",
-  title: "Wardrobes | odem Kitchens",
+  title: "ארונות קיר וחדרי ארונות בהתאמה אישית | מטבחי אודם",
   description: "ארונות קיר, חדרי ארונות וויטרינות בהתאמה אישית. תכנון פנים מלא, ייצור CNC במפעל שלנו בנגב והתקנה בכל הארץ.",
   image: S + "hero-wardrobes.jpg",
   schema: serviceLd("ארונות קיר וחדרי ארונות", "/wardrobes/", "ארונות קיר, חדרי ארונות וויטרינות לפי מידה, כולל תכנון פנים מלא."),
@@ -597,7 +597,7 @@ ${ctaStrip("נתכנן יחד את הארון שלכם")}`,
 // ======================= CUSTOM JOINERY =======================
 page({
   path: "/joinery/",
-  title: "Custom Joinery | odem Kitchens",
+  title: "נגרות בהתאמה אישית: קירות יין, ברים ומוסדות | מטבחי אודם",
   description: "נגרות בהתאמה אישית: קירות יין, ברים, דלפקים ונגרות למוסדות ולעסקים. בין הלקוחות: משרד ראש הממשלה, מכון ויצמן ואוניברסיטת בן־גוריון.",
   schema: serviceLd("נגרות בהתאמה אישית", "/joinery/", "קירות יין, ברים, דלפקים, עמדות קבלה ונגרות למוסדות ולעסקים."),
   image: S + "hero-joinery-sun.jpg",
@@ -615,15 +615,15 @@ ${ctaStrip("יש לכם תוכניות מאדריכל? שלחו אותן אלי�
 // ======================= ABOUT =======================
 page({
   path: "/about/",
-  title: "About | odem Kitchens",
-  description: "odem Kitchens הוא מפעל נגרות במושב גבעולים שבנגב, ליד נתיבות. מתכננים, מייצרים במכונת CNC ומתקינים מטבחים, ארונות ונגרות בהתאמה אישית, מאז 2021.",
+  title: "מי אנחנו: מפעל נגרות במושב גבעולים | מטבחי אודם",
+  description: "מטבחי אודם הוא מפעל נגרות במושב גבעולים שבנגב, ליד נתיבות. מתכננים, מייצרים במכונת CNC ומתקינים מטבחים, ארונות ונגרות בהתאמה אישית, מאז 2021.",
   schema: ld({ "@type": "AboutPage", url: SITE + "/about/", about: { "@id": BUSINESS_ID } }),
   image: S + "hero-about.jpg",
   body: `${heroInner(S + "hero-about.jpg", "ABOUT US", "מי אנחנו")}
     <section class="about-block">
         <img src="${S}about-drawers.jpg" alt="ארון עץ עם מגירות פנימיות" loading="lazy">
         <div>
-            <p class="people">מפעל נגרות בנגב</p>
+            <p class="people">מטבחי אודם, מפעל נגרות בנגב</p>
             <p>המפעל שלנו נמצא במושב גבעולים שבנגב, ליד נתיבות, ופועל מאז 2021.</p>
             <p>אנחנו עושים את כל העבודה בעצמנו: מדידה, תכנון, ייצור והתקנה. כך אותו צוות מכיר את הפרויקט מהשרטוט הראשון ועד הבורג האחרון.</p>
             <p>במפעל עובדת מכונת CNC שחותכת כל חלק לפי השרטוט, ולצדה עמדות קנטים, צביעה והרכבה. כל יחידה נבדקת לפני שהיא יוצאת אליכם.</p>
@@ -650,8 +650,8 @@ ${ctaStrip("רוצים לראות את המפעל? תתקשרו ונתאם בי�
 // ======================= CONTACT =======================
 page({
   path: "/contact/",
-  title: "Contact | odem Kitchens",
-  description: "דברו עם odem Kitchens בוואטסאפ, בטלפון 050-7400143, באימייל info@odemdesign.co.il או דרך הטופס. מפעל נגרות במושב גבעולים, ליד נתיבות.",
+  title: "יצירת קשר | מטבחי אודם",
+  description: "דברו עם מטבחי אודם בוואטסאפ, בטלפון 050-7400143, באימייל info@odemdesign.co.il או דרך הטופס. מפעל נגרות במושב גבעולים, ליד נתיבות.",
   bodyClass: "solid-nav",
   schema: ld({ "@type": "ContactPage", url: SITE + "/contact/", name: "יצירת קשר", about: { "@id": BUSINESS_ID } }),
   body: `
@@ -674,7 +674,7 @@ page({
 // ======================= THANK YOU / ACCESSIBILITY / 404 =======================
 page({
   path: "/thank-you/",
-  title: "Thank you | odem Kitchens",
+  title: "תודה | מטבחי אודם",
   description: "הפנייה התקבלה.",
   bodyClass: "solid-nav",
   body: `
@@ -689,11 +689,11 @@ page({
 });
 
 const UPDATED = "13 בנובמבר 2026";
-const TAB = { "/privacy/": "Privacy", "/terms/": "Terms", "/accessibility/": "Accessibility" };
+const TAB = { "/privacy/": "מדיניות פרטיות", "/terms/": "תנאי שימוש", "/accessibility/": "הצהרת נגישות" };
 const legalPage = (path, title, description, html, tabTitle = TAB[path]) =>
   page({
     path,
-    title: `${tabTitle} | odem Kitchens`,
+    title: `${tabTitle} | מטבחי אודם`,
     description,
     bodyClass: "solid-nav",
     body: `
@@ -706,8 +706,8 @@ ${html}
     </section>`,
   });
 
-legalPage("/privacy/", "מדיניות פרטיות",  "איזה מידע נאסף באתר odem Kitchens, למה, ומה הזכויות שלכם.", `
-            <p>האתר מופעל על ידי א. סטיילטקס בע"מ, ח.פ. 516475670, הפועלת תחת המותג odem Kitchens (מטבחי אודם) (להלן: "אנחנו"). המדיניות מסבירה איזה מידע אישי אנחנו אוספים דרך האתר, למה, עם מי הוא משותף ומה הזכויות שלכם. היא נכתבה בהתאם לחוק הגנת הפרטיות, התשמ"א-1981, כפי שתוקן (כולל תיקון מס' 13), ולתקנות שלפיו.</p>
+legalPage("/privacy/", "מדיניות פרטיות",  "איזה מידע נאסף באתר מטבחי אודם, למה, ומה הזכויות שלכם.", `
+            <p>האתר מופעל על ידי א. סטיילטקס בע"מ, ח.פ. 516475670, הפועלת תחת המותג מטבחי אודם (odem Kitchens) (להלן: "אנחנו"). המדיניות מסבירה איזה מידע אישי אנחנו אוספים דרך האתר, למה, עם מי הוא משותף ומה הזכויות שלכם. היא נכתבה בהתאם לחוק הגנת הפרטיות, התשמ"א-1981, כפי שתוקן (כולל תיקון מס' 13), ולתקנות שלפיו.</p>
 
             <h2>מי אחראי על המידע</h2>
             <p>האחראית על המידע שנאסף באתר היא א. סטיילטקס בע"מ, מושב גבעולים. לכל שאלה או בקשה בנושא פרטיות: טלפון <a href="tel:0507400143" dir="ltr">050-7400143</a> או אימייל <a href="mailto:info@odemdesign.co.il" dir="ltr">info@odemdesign.co.il</a>.</p>
@@ -756,12 +756,12 @@ legalPage("/privacy/", "מדיניות פרטיות",  "איזה מידע נאס
             <p>האתר מיועד למבוגרים. אנחנו לא אוספים ביודעין מידע מילדים מתחת לגיל 18.</p>
 
             <h2>יצירת קשר</h2>
-            <p>א. סטיילטקס בע"מ (odem Kitchens), מושב גבעולים.<br>
+            <p>א. סטיילטקס בע"מ (מטבחי אודם), מושב גבעולים.<br>
             טלפון: <a href="tel:0507400143" dir="ltr">050-7400143</a> · אימייל: <a href="mailto:info@odemdesign.co.il" dir="ltr">info@odemdesign.co.il</a> · <a href="/contact/">טופס יצירת קשר</a></p>
             <p>אנחנו עשויים לעדכן את המדיניות מעת לעת. הנוסח המחייב הוא זה שמופיע באתר.</p>`);
 
 legalPage("/terms/", "תנאי שימוש", "תנאי השימוש באתר מטבחי אודם.", `
-            <p>האתר מופעל על ידי א. סטיילטקס בע"מ, ח.פ. 516475670, תחת המותג odem Kitchens (מטבחי אודם). השימוש באתר מהווה הסכמה לתנאים אלה. התנאים כתובים בלשון רבים ומתייחסים לכל המגדרים.</p>
+            <p>האתר מופעל על ידי א. סטיילטקס בע"מ, ח.פ. 516475670, תחת המותג מטבחי אודם (odem Kitchens). השימוש באתר מהווה הסכמה לתנאים אלה. התנאים כתובים בלשון רבים ומתייחסים לכל המגדרים.</p>
 
             <h2>מידע באתר</h2>
             <ul>
@@ -793,7 +793,7 @@ legalPage("/terms/", "תנאי שימוש", "תנאי השימוש באתר מט
             <p>אנחנו רשאים לעדכן את התנאים מעת לעת. הנוסח המחייב הוא זה שמופיע באתר.</p>`);
 
 legalPage("/accessibility/", "הצהרת נגישות", "הצהרת הנגישות של אתר מטבחי אודם.", `
-            <p>odem Kitchens (א. סטיילטקס בע"מ) רואה חשיבות בכך שכל אחד יוכל להשתמש באתר בקלות. האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+            <p>מטבחי אודם (א. סטיילטקס בע"מ) רואה חשיבות בכך שכל אחד יוכל להשתמש באתר בקלות. האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
 
             <h2>מה עשינו באתר</h2>
             <ul>
@@ -822,7 +822,7 @@ legalPage("/accessibility/", "הצהרת נגישות", "הצהרת הנגישו
 
 page({
   path: "/404.html",
-  title: "Not found | odem Kitchens",
+  title: "העמוד לא נמצא | מטבחי אודם",
   description: "העמוד לא נמצא.",
   bodyClass: "solid-nav",
   body: `
@@ -878,10 +878,10 @@ const postCard = (p) => `
 
 page({
   path: "/blog/",
-  title: "Blog | odem Kitchens",
-  description: "מאמרים על תכנון מטבחים, ארונות וחדרי ארונות, חומרים ופרזול, מצוות odem Kitchens.",
+  title: "בלוג: תכנון מטבחים וארונות | מטבחי אודם",
+  description: "מאמרים על תכנון מטבחים, ארונות וחדרי ארונות, חומרים ופרזול, מצוות מטבחי אודם.",
   bodyClass: "solid-nav",
-  schema: ld({ "@type": "Blog", "@id": SITE + "/blog/", url: SITE + "/blog/", name: "הבלוג של odem Kitchens", inLanguage: "he-IL", publisher: { "@id": BUSINESS_ID },
+  schema: ld({ "@type": "Blog", "@id": SITE + "/blog/", url: SITE + "/blog/", name: "הבלוג של מטבחי אודם", inLanguage: "he-IL", publisher: { "@id": BUSINESS_ID },
     blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}/`, datePublished: p.date })) }),
   body: `
     <section class="blog-index">
@@ -901,7 +901,7 @@ for (const p of POSTS) {
   const others = POSTS.filter((o) => o.slug !== p.slug);
   page({
     path: `/blog/${p.slug}/`,
-    title: `${p.title} | odem Kitchens`,
+    title: `${p.title} | מטבחי אודם`,
     description: p.description,
     image: p.image,
     bodyClass: "solid-nav",
@@ -950,7 +950,7 @@ writeFileSync(
 // Plain-language summary for AI assistants (llmstxt.org convention).
 writeFileSync(
   `${OUT}/llms.txt`,
-  `# odem Kitchens (מטבחי אודם)
+  `# מטבחי אודם (odem Kitchens)
 
 > Custom kitchen and woodworking factory in Moshav Givolim, in the Negev near Netivot, Israel. Designs, manufactures (CNC) and installs custom kitchens, wardrobes, walk-in closets, vitrines, wine walls and institutional joinery, anywhere in Israel.
 
