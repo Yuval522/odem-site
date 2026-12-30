@@ -50,6 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
             menuToggle.setAttribute('aria-expanded', navbar.classList.contains('menu-open'));
         });
     }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navbar.classList.contains('menu-open')) {
+            navbar.classList.remove('menu-open');
+            if (menuToggle) { menuToggle.classList.remove('active'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.focus(); }
+        }
+    });
     document.querySelectorAll('.navbar nav a').forEach(link => {
         link.addEventListener('click', () => {
             navbar.classList.remove('menu-open');

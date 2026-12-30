@@ -16,14 +16,29 @@ const WAZE = "https://waze.com/ul?q=" + encodeURIComponent("מושב גבעול�
 
 // English tabs, in reading order (left to right)
 const NAV = [
-  ["/", "HOME"],
-  ["/kitchens/", "KITCHENS"],
-  ["/wardrobes/", "WARDROBES"],
-  ["/joinery/", "CUSTOM JOINERY"],
-  ["/about/", "ABOUT US"],
-  ["/blog/", "BLOG"],
-  ["/contact/", "CONTACTS"],
+  ["/", "בית"],
+  ["/kitchens/", "מטבחים"],
+  ["/wardrobes/", "ארונות"],
+  ["/joinery/", "נגרות"],
+  ["/about/", "מי אנחנו"],
+  ["/blog/", "בלוג"],
+  ["/contact/", "צור קשר"],
 ];
+
+// Thin grey line icons (24px grid, stroke only)
+const LI = {
+  kitchen: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M12 10v10M7 7h2M15 7h2"/></svg>',
+  wardrobe: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg>',
+  joinery: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M9 20v-6M15 20v-6"/></svg>',
+  office: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8h14v12"/><path d="M9 12h6M9 16h6M8 4h8v4H8z"/></svg>',
+  factory: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h4v14z"/><path d="M3 20h18"/></svg>',
+  ruler: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  team: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5M18 14.5c1.8.9 3 2.9 3 5.5"/></svg>',
+};
+// Primary button: pill with an arrow in a circle pointing up and to the left (RTL)
+const btnArrow = (href, label, extra = "") =>
+  `<a href="${href}" class="btn-arrow"${extra}><span>${label}</span><span class="btn-arrow-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></span></a>`;
 
 const esc = (s) => s.replace(/"/g, "&quot;");
 
@@ -445,95 +460,74 @@ page({
   description: "מטבחי אודם: מטבחים בהתאמה אישית, ארונות קיר, חדרי ארונות ונגרות. מתכננים, מייצרים במפעל במושב גבעולים שבנגב, ליד נתיבות, ומתקינים בכל הארץ.",
   schema: faqLd(FAQ),
   body: `
-    <section id="hero" class="hero">
-        <div class="hero-bg" style="background-image: url('assets/1111.jpeg');"></div>
-        <a href="#about-brand" class="scroll-indicator" aria-label="גללו למטה">
-            <span class="si-label">SCROLL</span>
-            <span class="si-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
-        </a>
+    <section class="hc" aria-labelledby="hc-title">
+        <div class="hc-photos" aria-hidden="true">
+            <img class="hc-p hc-p1" src="assets/kitchens/1.jpeg" alt="" loading="eager">
+            <img class="hc-p hc-p2" src="assets/kitchens/2.jpg" alt="" loading="eager">
+            <img class="hc-p hc-p3" src="assets/commercial/commercial_reception_2.jpeg" alt="" loading="eager">
+            <img class="hc-p hc-p4" src="assets/kitchens/6.jpeg" alt="" loading="eager">
+            <img class="hc-p hc-p5" src="assets/custom/wine_hero.jpg" alt="" loading="eager">
+        </div>
+        <div class="hc-text">
+            <p class="hc-eyebrow">מטבחי אודם · מפעל נגרות בנגב</p>
+            <h1 id="hc-title">מטבחים וארונות בהתאמה אישית</h1>
+            <p class="hc-lead">אנחנו מתכננים, מייצרים ומתקינים מטבחים, ארונות ונגרות לפי מידה. הכול נעשה במפעל שלנו במושב גבעולים, ומותקן אצלכם בכל הארץ.</p>
+            <div class="hc-actions">
+                ${btnArrow("/contact/", "לתיאום פגישה")}
+                <a href="${WA}" class="hc-wa" target="_blank" rel="noopener">או שלחו הודעה בוואטסאפ</a>
+            </div>
+        </div>
+        <a href="#cats" class="hc-scroll" aria-label="גללו למטה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </section>
 
-    <section id="about-brand" class="about-brand">
-        <div class="container-minimal">
-            <div class="minimal-arrow">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-            </div>
-            <div class="brand-subtitle"><span style="letter-spacing:.04em;font-size:1.15em">מטבחי אודם</span> · ODEM KITCHENS</div>
-            <h1 class="brand-title">מטבחים וארונות בהתאמה אישית</h1>
-            <p class="brand-description">במטבחי אודם אנחנו מתכננים, מייצרים ומתקינים מטבחים, ארונות ונגרות לפי מידה. הכול נעשה במפעל שלנו במושב גבעולים שבנגב, ומותקן אצלכם בכל הארץ.</p>
-            <div class="discover-wrapper">
-                <a href="/contact/" class="discover-link">לתיאום פגישה</a>
-            </div>
+    <section id="cats" class="cats" aria-labelledby="cats-title">
+        <div class="container">
+            <h2 id="cats-title" class="sec-title">מה אנחנו בונים</h2>
+            <ul class="cats-row">
+                <li><a href="/kitchens/"><span class="li-ic">${LI.kitchen}</span><span>מטבחים</span></a></li>
+                <li><a href="/wardrobes/"><span class="li-ic">${LI.wardrobe}</span><span>ארונות וחדרי ארונות</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic">${LI.joinery}</span><span>נגרות בהתאמה אישית</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic">${LI.office}</span><span>מוסדות ועסקים</span></a></li>
+            </ul>
+            <p class="cats-note">בין הלקוחות שלנו: משרד ראש הממשלה, מכון ויצמן ואוניברסיטת בן־גוריון.</p>
         </div>
     </section>
 
-    <section class="large-visual-divider">
-        <div class="divider-bg" style="background-image: url('assets/kitchen_light.jpg');"></div>
-    </section>
-${columns("איך אנחנו עובדים", [
-  ["מפעל משלנו", "כל חלק נחתך, נצבע ומורכב אצלנו במפעל בגבעולים."],
-  ["דיוק ומקצועיות", "עובדים לפי שרטוט מדויק, עד המילימטר. החזיתות נסגרות בקו ישר, והמרווחים אחידים לאורך כל הקיר."],
-  ["תאריך התקנה מראש", "את מועד ההתקנה קובעים כבר בשלב התכנון, כדי שתוכלו להתארגן."],
-  ["צוות אחד לאורך כל הדרך", "אותו צוות מלווה אתכם מהמדידה, דרך הייצור ועד ההתקנה."],
-])}
-
-    <section class="services" style="position: relative; overflow: hidden;">
-        <div class="gallery-door-overlay" id="gallery-doors">
-            <div class="door-panel door-left">
-                <div class="door-bg" style="background-image: url('assets/kitchen_dark.jpg');"></div>
-            </div>
-            <div class="door-panel door-right">
-                <div class="door-bg" style="background-image: url('assets/kitchen_dark.jpg');"></div>
-            </div>
-            <div class="door-content-overlay">
-                <span class="door-tagline">ODEM STUDIO</span>
-                <h2 class="door-heading">OUR EXPERTISE</h2>
-                <div class="door-action-indicator">
-                    <span class="door-action-text">CLICK TO ENTER</span>
-                    <span class="door-action-arrow">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="container-minimal">
-            <div class="brand-subtitle">ODEM SERVICES</div>
-            <h2 class="services-title">מה אנחנו בונים</h2>
-            <p class="services-intro"><a href="/kitchens/" style="color:inherit">מטבחים</a>, <a href="/wardrobes/" style="color:inherit">ארונות קיר וחדרי ארונות</a>, ו<a href="/joinery/" style="color:inherit">נגרות בהתאמה אישית</a> לבתים, לעסקים ולמוסדות.</p>
-            <p class="authority-text">
-                בין הלקוחות שלנו: <strong>משרד ראש הממשלה</strong>, <strong>מכון ויצמן</strong> ו<strong>אוניברסיטת בן־גוריון</strong>.
-            </p>
+    <section class="facts" aria-labelledby="facts-title">
+        <div class="container">
+            <h2 id="facts-title" class="sec-title">איך אנחנו עובדים</h2>
+            <ul class="facts-row">
+                <li><span class="li-ic">${LI.factory}</span><h3>מפעל משלנו</h3><p>כל חלק נחתך, נצבע ומורכב אצלנו במפעל בגבעולים.</p></li>
+                <li><span class="li-ic">${LI.ruler}</span><h3>דיוק עד המילימטר</h3><p>עובדים לפי שרטוט מדויק. החזיתות נסגרות בקו ישר.</p></li>
+                <li><span class="li-ic">${LI.calendar}</span><h3>מועד התקנה מראש</h3><p>קובעים את תאריך ההתקנה כבר בשלב התכנון.</p></li>
+                <li><span class="li-ic">${LI.team}</span><h3>צוות אחד</h3><p>אותו צוות מהמדידה, דרך הייצור ועד ההתקנה.</p></li>
+            </ul>
         </div>
     </section>
 
     <section id="gallery" class="gallery">
         <div class="container">
-            <h2 class="gallery-section-title">ODEM COLLECTION</h2>
+            <h2 class="gallery-section-title sec-title">עבודות שלנו</h2>
 
             <div class="gallery-filters">
-                <button class="filter-btn active" data-filter="kitchens">KITCHENS & WARDROBES</button>
-                <button class="filter-btn" data-filter="custom">CUSTOM JOINERY</button>
-                <button class="filter-btn" data-filter="commercial">COMMERCIAL & INSTITUTIONAL</button>
+                <button class="filter-btn active" data-filter="kitchens">מטבחים וארונות</button>
+                <button class="filter-btn" data-filter="custom">נגרות בהתאמה אישית</button>
+                <button class="filter-btn" data-filter="commercial">מוסדות ועסקים</button>
             </div>
 
             <div class="gallery-grid">
                 ${[
+                  ["1.jpeg", "קיר ארונות גבוהים במטבח"],
+                  ["2.jpg", "מטבח לבן ואגוז"],
+                  ["6.jpeg", "קיר ארונות עם נישת אגוז"],
+                  ["3.jpg", "ויטרינה לבנה"],
+                  ["8.jpeg", "ארונות בחזית סמויה"],
+                  ["5.jpeg", "ארון קיר עד התקרה"],
+                  ["4.jpeg", "ארון חדר שינה"],
+                  ["7.jpg", "ארונות מסדרון"],
                   ["kitchen_luxury_oak_curve.jpg", "מטבח אלון עם מדף מעוגל"],
                   ["kitchen_oak_patio_view.jpg", "מטבח אלון וארון מזווה"],
                   ["kitchen_oak_warm_lighting.jpg", "מטבח אלון בתאורה חמה"],
-                  ["1.jpeg", "קיר ארונות גבוהים במטבח"],
-                  ["2.jpg", "מטבח לבן ואגוז"],
-                  ["3.jpg", "ויטרינה לבנה"],
-                  ["4.jpeg", "ארון חדר שינה"],
-                  ["5.jpeg", "ארון קיר עד התקרה"],
-                  ["6.jpeg", "קיר ארונות עם נישת אגוז"],
-                  ["7.jpg", "ארונות מסדרון"],
-                  ["8.jpeg", "ארונות בחזית סמויה"],
                 ]
                   .map(([f, a]) => item(`assets/kitchens/${f}`, a, "kitchens"))
                   .join("\n                ")}
@@ -552,7 +546,6 @@ ${columns("איך אנחנו עובדים", [
 
     <section id="about" class="about">
         <div class="container-minimal">
-            <div class="brand-subtitle">THE STUDIO</div>
             <h2>מפעל נגרות בנגב</h2>
             <p class="about-p">המפעל שלנו נמצא במושב גבעולים, ליד נתיבות. כאן נחתך, נצבע ומורכב כל פרויקט, ממגירה אחת ועד מטבח שלם, ומכאן הוא יוצא להתקנה בכל הארץ.</p>
             <div class="discover-wrapper"><a href="/about/" class="discover-link">עוד עלינו</a></div>
@@ -573,7 +566,6 @@ function contactBlock() {
         <div class="container">
             <div class="cx-grid">
                 <div class="cx-intro">
-                    <div class="brand-subtitle">CONTACT</div>
                     <h2>ספרו לנו מה אתם מתכננים</h2>
                     <p>הדרך הכי מהירה: לשלוח לנו בוואטסאפ תמונה של החלל ומידות בערך. נחזור אליכם לתאם מדידה.</p>
                     <a href="/contact/" class="discover-link">לטופס יצירת קשר</a>
@@ -717,7 +709,6 @@ page({
         <div class="container">
             <div class="cx-grid">
                 <div class="cx-intro">
-                    <div class="brand-subtitle">CONTACT</div>
                     <h1>ספרו לנו מה אתם מתכננים</h1>
                     <p>הדרך הכי מהירה היא לשלוח בוואטסאפ תמונה של החלל ומידות בערך. נחזור אליכם לתאם מדידה.</p>
                     ${contactList()}
