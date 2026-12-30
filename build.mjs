@@ -504,7 +504,12 @@ ${columns("איך אנחנו עובדים", [
         <div class="container-minimal">
             <div class="brand-subtitle">ODEM SERVICES</div>
             <h2 class="services-title">מה אנחנו בונים</h2>
-            <p class="services-intro"><a href="/kitchens/" style="color:inherit">מטבחים</a>, <a href="/wardrobes/" style="color:inherit">ארונות קיר וחדרי ארונות</a>, ו<a href="/joinery/" style="color:inherit">נגרות בהתאמה אישית</a> לבתים, לעסקים ולמוסדות.</p>
+            <ul class="cats-row">
+                <li><a href="/kitchens/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M12 10v10M7 7h2M15 7h2"/></svg></span><span>מטבחים</span></a></li>
+                <li><a href="/wardrobes/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg></span><span>ארונות וחדרי ארונות</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M9 20v-6M15 20v-6"/></svg></span><span>נגרות בהתאמה אישית</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8h14v12"/><path d="M9 12h6M9 16h6M8 4h8v4H8z"/></svg></span><span>מוסדות ועסקים</span></a></li>
+            </ul>
             <p class="authority-text">
                 בין הלקוחות שלנו: <strong>משרד ראש הממשלה</strong>, <strong>מכון ויצמן</strong> ו<strong>אוניברסיטת בן־גוריון</strong>.
             </p>
