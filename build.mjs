@@ -2,6 +2,10 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { POSTS } from "./blog.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync as _rfs } from "node:fs";
+// Cache-busting: a short hash of each static file, so browsers (Safari) never keep an old copy.
+const ver = (f) => createHash("md5").update(_rfs(new URL("./static/" + f, import.meta.url))).digest("hex").slice(0, 8);
 
 const OUT = "dist";
 const SITE = "https://odemdesign.co.il";
@@ -103,10 +107,10 @@ function head({ title, description, path, image = "assets/1111.jpeg", schema = "
     <base href="/">
     <link rel="preload" href="fonts/heebo-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jost-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="pages.css">
-    <link rel="stylesheet" href="fonts.css">
-    <link rel="stylesheet" href="widgets.css">
+    <link rel="stylesheet" href="style.css?v=${ver("style.css")}">
+    <link rel="stylesheet" href="pages.css?v=${ver("pages.css")}">
+    <link rel="stylesheet" href="fonts.css?v=${ver("fonts.css")}">
+    <link rel="stylesheet" href="widgets.css?v=${ver("widgets.css")}">
 </head>`;
 }
 
@@ -166,8 +170,8 @@ function footer() {
         </div>
     </div>
 
-    <script src="site.js"></script>
-    <script src="widgets.js" defer></script>`;
+    <script src="site.js?v=${ver("site.js")}"></script>
+    <script src="widgets.js?v=${ver("widgets.js")}" defer></script>`;
 }
 
 function page({ path, title, description, image, body, bodyClass = "", schema = "" }) {
@@ -482,10 +486,10 @@ ${columns("איך אנחנו עובדים", [
     <section class="cats-section" aria-label="מה אנחנו בונים">
         <div class="container-minimal">
             <ul class="cats-row">
-                <li><a href="/kitchens/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M12 10v10M7 7h2M15 7h2"/></svg></span><span>מטבחים</span></a></li>
-                <li><a href="/wardrobes/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg></span><span>ארונות וחדרי ארונות</span></a></li>
-                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M9 20v-6M15 20v-6"/></svg></span><span>נגרות בהתאמה אישית</span></a></li>
-                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8h14v12"/><path d="M9 12h6M9 16h6M8 4h8v4H8z"/></svg></span><span>מוסדות ועסקים</span></a></li>
+                <li><a href="/kitchens/"><span class="li-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M12 10v10M7 7h2M15 7h2"/></svg></span><span>מטבחים</span></a></li>
+                <li><a href="/wardrobes/"><span class="li-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg></span><span>ארונות וחדרי ארונות</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M9 20v-6M15 20v-6"/></svg></span><span>נגרות בהתאמה אישית</span></a></li>
+                <li><a href="/joinery/"><span class="li-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V8h14v12"/><path d="M9 12h6M9 16h6M8 4h8v4H8z"/></svg></span><span>מוסדות ועסקים</span></a></li>
             </ul>
         </div>
     </section>
