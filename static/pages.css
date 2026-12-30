@@ -373,5 +373,5 @@ footer .footer-contact a:hover { color: var(--accent-color); }
   .cats-row a { justify-content: flex-start; padding: 18px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .cats-row a { transition: none; } }
-.cats-section { padding: 6rem 0 4rem; background: #fff; text-align: center; }
-@media (max-width: 768px) { .cats-section { padding: 3.5rem 0 2.5rem; } }
+.cats-section { padding: 3rem 0 3rem; background: #fff; text-align: center; }
+@media (max-width: 768px) { .cats-section { padding: 2rem 0 2rem; } }

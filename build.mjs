@@ -479,9 +479,8 @@ ${columns("איך אנחנו עובדים", [
   ["צוות אחד לאורך כל הדרך", "אותו צוות מלווה אתכם מהמדידה, דרך הייצור ועד ההתקנה."],
 ])}
 
-    <section class="cats-section" aria-labelledby="cats-title">
+    <section class="cats-section" aria-label="מה אנחנו בונים">
         <div class="container-minimal">
-            <h2 id="cats-title" class="services-title">מה אנחנו בונים</h2>
             <ul class="cats-row">
                 <li><a href="/kitchens/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M12 10v10M7 7h2M15 7h2"/></svg></span><span>מטבחים</span></a></li>
                 <li><a href="/wardrobes/"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg></span><span>ארונות וחדרי ארונות</span></a></li>
